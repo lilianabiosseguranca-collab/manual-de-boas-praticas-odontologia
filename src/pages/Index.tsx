@@ -7,6 +7,7 @@ import { Curriculum } from '@/components/sections/Curriculum'
 import { OfferHighlights } from '@/components/sections/OfferHighlights'
 import { CourseStructure } from '@/components/sections/CourseStructure'
 import { Bonuses } from '@/components/sections/Bonuses'
+import { AppShowcase } from '@/components/sections/AppShowcase'
 import { PriceAnchoring } from '@/components/sections/PriceAnchoring'
 import { Pricing } from '@/components/sections/Pricing'
 import { AboutAuthor } from '@/components/sections/AboutAuthor'
@@ -20,6 +21,7 @@ const Index = () => {
         <Legislation />
         <Curriculum />
         <Bonuses />
+        <AppShowcase />
         <InspectionComparison />
         <TargetAudience />
         <AboutAuthor />

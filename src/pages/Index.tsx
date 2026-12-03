@@ -19,9 +19,9 @@ const Index = () => {
       <div className="relative z-10 flex flex-col w-full">
         <Hero />
         <Legislation />
+        <AppShowcase />
         <Curriculum />
         <Bonuses />
-        <AppShowcase />
         <InspectionComparison />
         <TargetAudience />
         <AboutAuthor />

@@ -156,7 +156,7 @@ export function DocumentShowcase() {
       {/* Rodapé explicativo compacto */}
       <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-[10.5px] text-slate-500">
         <span>Fotos reais dos modelos inclusos</span>
-        <span className="font-semibold text-slate-700">73 Word • 14 Planilhas</span>
+        <span className="font-semibold text-slate-700">82 Word • 16 Planilhas</span>
       </div>
 
       {/* Modal simples e leve de visualização ao clicar */}

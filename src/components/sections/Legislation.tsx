@@ -186,8 +186,8 @@ export const Legislation = () => {
     },
     {
       label: 'Itens no Inventário',
-      value: '96 Documentos',
-      sub: '73 DOCX + 14 XLSX + 9 Guias',
+      value: '108 Documentos',
+      sub: '82 DOCX + 16 XLSX + 6 Guias + 4 de consulta',
       icon: Layers,
       accent: 'text-emerald-600 bg-emerald-50 border-emerald-100',
     },

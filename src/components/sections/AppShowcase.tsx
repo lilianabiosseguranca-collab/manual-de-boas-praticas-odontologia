@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from 'react'
 import { Smartphone, Monitor, RefreshCw, VolumeX } from 'lucide-react'
 import { Reveal } from '@/components/Reveal'
 
@@ -16,35 +15,14 @@ function buildEmbedUrl(videoId: string) {
     playsinline: '1',
     rel: '0',
   })
-  return `https://www.youtube-nocookie.com/embed/${videoId}?${params.toString()}`
+  return `https://www.youtube.com/embed/${videoId}?${params.toString()}`
 }
 
-function useNearViewport(rootMargin = '300px') {
-  const ref = useRef<HTMLDivElement>(null)
-  const [isNear, setIsNear] = useState(false)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsNear(true)
-          observer.unobserve(entry.target)
-        }
-      },
-      { threshold: 0, rootMargin: `0px 0px ${rootMargin} 0px` },
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [rootMargin])
-
-  return { ref, isNear }
+function buildPosterUrl(videoId: string) {
+  return `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
 }
 
 export function AppShowcase() {
-  const { ref, isNear } = useNearViewport()
-
   return (
     <section className="py-20 md:py-28 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden">
       {/* Soft decorative accents, como nas demais seções */}
@@ -67,28 +45,32 @@ export function AppShowcase() {
         </Reveal>
 
         <Reveal delay={150}>
-          <div ref={ref} className="max-w-4xl mx-auto">
+          <div className="max-w-4xl mx-auto">
             {/* Mobile: vídeo vertical (9:16) */}
             <div className="sm:hidden flex justify-center">
               <div className="relative w-full max-w-[300px]">
                 <div className="absolute -inset-4 bg-gradient-to-tr from-emerald-500/15 to-sky-400/10 rounded-[2.5rem] blur-xl opacity-60" />
                 <div className="relative rounded-[1.75rem] bg-slate-900 p-2.5 shadow-2xl border border-slate-700/60">
-                  <div className="relative rounded-[1.1rem] overflow-hidden aspect-[9/16] bg-black">
-                    {isNear ? (
-                      <iframe
-                        src={buildEmbedUrl(VERTICAL_VIDEO_ID)}
-                        title="Vídeo de apresentação do aplicativo — versão vertical"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                        loading="lazy"
-                        className="absolute inset-0 w-full h-full"
-                      />
-                    ) : (
-                      <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-slate-900 text-slate-400">
-                        <Smartphone className="w-8 h-8" />
-                        <span className="text-xs font-medium">Vídeo do aplicativo</span>
-                      </div>
-                    )}
+                  <div className="relative rounded-[1.1rem] overflow-hidden aspect-[9/16] bg-slate-900">
+                    {/* Capa estática por trás do iframe: aparece antes do player carregar */}
+                    <img
+                      src={buildPosterUrl(VERTICAL_VIDEO_ID)}
+                      alt=""
+                      width={480}
+                      height={360}
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute inset-0 w-full h-full object-cover"
+                    />
+                    <iframe
+                      src={buildEmbedUrl(VERTICAL_VIDEO_ID)}
+                      title="Vídeo de apresentação do aplicativo — versão vertical"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      loading="lazy"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      className="absolute inset-0 w-full h-full border-0"
+                    />
                   </div>
                 </div>
               </div>
@@ -98,22 +80,26 @@ export function AppShowcase() {
             <div className="hidden sm:block">
               <div className="relative rounded-3xl bg-white border border-slate-200/80 shadow-[0_12px_40px_rgb(0,0,0,0.06)] overflow-hidden p-4 sm:p-6">
                 <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-emerald-500 via-sky-500 to-emerald-500" />
-                <div className="relative rounded-2xl overflow-hidden aspect-video bg-black shadow-inner">
-                  {isNear ? (
-                    <iframe
-                      src={buildEmbedUrl(HORIZONTAL_VIDEO_ID)}
-                      title="Vídeo de apresentação do aplicativo — versão horizontal"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      loading="lazy"
-                      className="absolute inset-0 w-full h-full"
-                    />
-                  ) : (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-slate-900 text-slate-400">
-                      <Monitor className="w-8 h-8" />
-                      <span className="text-xs font-medium">Vídeo do aplicativo</span>
-                    </div>
-                  )}
+                <div className="relative rounded-2xl overflow-hidden aspect-video bg-slate-900 shadow-inner">
+                  {/* Capa estática por trás do iframe: aparece antes do player carregar */}
+                  <img
+                    src={buildPosterUrl(HORIZONTAL_VIDEO_ID)}
+                    alt=""
+                    width={480}
+                    height={360}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                  <iframe
+                    src={buildEmbedUrl(HORIZONTAL_VIDEO_ID)}
+                    title="Vídeo de apresentação do aplicativo — versão horizontal"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    loading="lazy"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    className="absolute inset-0 w-full h-full border-0"
+                  />
                 </div>
               </div>
             </div>

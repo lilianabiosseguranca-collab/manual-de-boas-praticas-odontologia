@@ -44,59 +44,30 @@ export function AppShowcase() {
           </p>
         </Reveal>
 
-        <Reveal delay={150}>
-          <div className="max-w-4xl mx-auto">
-            {/* Mobile: vídeo vertical (9:16) */}
-            <div className="sm:hidden flex justify-center">
-              <div className="relative w-full max-w-[300px]">
-                <div className="absolute -inset-4 bg-gradient-to-tr from-emerald-500/15 to-sky-400/10 rounded-[2.5rem] blur-xl opacity-60" />
-                <div className="relative rounded-[1.75rem] bg-slate-900 p-2.5 shadow-2xl border border-slate-700/60">
-                  <div className="relative rounded-[1.1rem] overflow-hidden aspect-[9/16] bg-slate-900">
-                    {/* Capa estática por trás do iframe: aparece antes do player carregar */}
-                    <img
-                      src={buildPosterUrl(VERTICAL_VIDEO_ID)}
-                      alt=""
-                      width={480}
-                      height={360}
-                      loading="lazy"
-                      decoding="async"
-                      className="absolute inset-0 w-full h-full object-cover"
-                    />
-                    <iframe
-                      src={buildEmbedUrl(VERTICAL_VIDEO_ID)}
-                      title="Vídeo de apresentação do aplicativo — versão vertical"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      loading="lazy"
-                      referrerPolicy="strict-origin-when-cross-origin"
-                      className="absolute inset-0 w-full h-full border-0"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Desktop: vídeo horizontal (16:9) */}
-            <div className="hidden sm:block">
-              <div className="relative rounded-3xl bg-white border border-slate-200/80 shadow-[0_12px_40px_rgb(0,0,0,0.06)] overflow-hidden p-4 sm:p-6">
-                <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-emerald-500 via-sky-500 to-emerald-500" />
-                <div className="relative rounded-2xl overflow-hidden aspect-video bg-slate-900 shadow-inner">
-                  {/* Capa estática por trás do iframe: aparece antes do player carregar */}
+        {/* Sem Reveal aqui: o player precisa estar sempre visível, sem animação de entrada */}
+        <div className="max-w-4xl mx-auto">
+          {/* Mobile: vídeo vertical (9:16) */}
+          <div className="sm:hidden flex justify-center">
+            <div className="relative w-full max-w-[300px]">
+              <div className="absolute -inset-4 bg-gradient-to-tr from-emerald-500/15 to-sky-400/10 rounded-[2.5rem] blur-xl opacity-60" />
+              <div className="relative rounded-[1.75rem] bg-slate-900 p-2.5 shadow-2xl border border-slate-700/60">
+                <div
+                  className="relative w-full rounded-[1.1rem] overflow-hidden bg-slate-900"
+                  style={{ aspectRatio: '9 / 16' }}
+                >
                   <img
-                    src={buildPosterUrl(HORIZONTAL_VIDEO_ID)}
+                    src={buildPosterUrl(VERTICAL_VIDEO_ID)}
                     alt=""
                     width={480}
                     height={360}
-                    loading="lazy"
                     decoding="async"
                     className="absolute inset-0 w-full h-full object-cover"
                   />
                   <iframe
-                    src={buildEmbedUrl(HORIZONTAL_VIDEO_ID)}
-                    title="Vídeo de apresentação do aplicativo — versão horizontal"
+                    src={buildEmbedUrl(VERTICAL_VIDEO_ID)}
+                    title="Vídeo de apresentação do aplicativo — versão vertical"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
-                    loading="lazy"
                     referrerPolicy="strict-origin-when-cross-origin"
                     className="absolute inset-0 w-full h-full border-0"
                   />
@@ -104,7 +75,35 @@ export function AppShowcase() {
               </div>
             </div>
           </div>
-        </Reveal>
+
+          {/* Desktop: vídeo horizontal (16:9) */}
+          <div className="hidden sm:block">
+            <div className="relative rounded-3xl bg-white border border-slate-200/80 shadow-[0_12px_40px_rgb(0,0,0,0.06)] overflow-hidden p-4 sm:p-6">
+              <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-emerald-500 via-sky-500 to-emerald-500" />
+              <div
+                className="relative w-full rounded-2xl overflow-hidden bg-slate-900 shadow-inner"
+                style={{ aspectRatio: '16 / 9' }}
+              >
+                <img
+                  src={buildPosterUrl(HORIZONTAL_VIDEO_ID)}
+                  alt=""
+                  width={480}
+                  height={360}
+                  decoding="async"
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+                <iframe
+                  src={buildEmbedUrl(HORIZONTAL_VIDEO_ID)}
+                  title="Vídeo de apresentação do aplicativo — versão horizontal"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  className="absolute inset-0 w-full h-full border-0"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
 
         <Reveal delay={250} className="mt-10 md:mt-12">
           <div className="max-w-2xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-center">

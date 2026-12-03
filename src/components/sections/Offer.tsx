@@ -19,7 +19,7 @@ const testimonials = [
 
 export const Offer = () => {
   const handleCheckout = () => {
-    trackEvent('InitiateCheckout', { source: 'offer_cta' })
+    trackEvent('InitiateCheckout', { value: 197, currency: 'BRL', source: 'offer_cta' })
     window.open(CHECKOUT_URL, '_blank')
   }
 
@@ -58,10 +58,10 @@ export const Offer = () => {
                     O seu investimento será
                   </p>{' '}
                   <div className="text-6xl md:text-7xl font-bold text-slate-900 tracking-tighter">
-                    <span className="text-2xl font-normal text-slate-500 mr-2">7x de R$</span>
-                    9,79
+                    <span className="text-2xl font-normal text-slate-500 mr-2">R$</span>
+                    197
                   </div>
-                  <p className="text-slate-500 mt-2 text-lg">ou R$ 59,90 à vista</p>
+                  <p className="text-slate-500 mt-2 text-lg">ou 12x de R$ 20,37</p>
                 </div>
 
                 <Button

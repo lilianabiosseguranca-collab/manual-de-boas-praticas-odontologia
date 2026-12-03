@@ -5,7 +5,7 @@ import { trackEvent } from '@/lib/pixel'
 
 export const Pricing = () => {
   const handleCheckout = () => {
-    trackEvent('InitiateCheckout', { value: 59.9, currency: 'BRL', content_name: 'LBA' })
+    trackEvent('InitiateCheckout', { value: 197, currency: 'BRL', content_name: 'LBA' })
     window.open('https://pay.hotmart.com/D97925218P?checkoutMode=10&bid=1788356054231', '_blank')
   }
 
@@ -30,12 +30,12 @@ export const Pricing = () => {
                 <br />
               </p>
               <div className="flex flex-col md:flex-row items-center justify-center gap-2 mb-3">
-                <span className="text-2xl font-bold text-slate-700">7x de</span>
                 <span className="text-6xl md:text-7xl font-serif font-bold tracking-tight text-[#38a169] drop-shadow-[0_0_15px_rgba(56,161,105,0.2)]">
-                  R$ 15,86
+                  R$ 197
                 </span>
+                <span className="text-2xl font-bold text-slate-700">à vista</span>
               </div>
-              <p className="text-base text-slate-500 font-medium">ou R$ 97 à vista</p>
+              <p className="text-base text-slate-500 font-medium">ou 12x de R$ 20,37</p>
             </div>
 
             <div className="w-full max-w-md mx-auto mb-10 bg-white/80 backdrop-blur-sm p-6 rounded-2xl border border-green-50 shadow-[0_0_20px_rgba(56,161,105,0.05)] relative z-10">
@@ -99,15 +99,15 @@ export const Pricing = () => {
               <div>
                 <p className="text-base sm:text-lg font-bold text-slate-900">
                   <span className="text-emerald-800">108 documentos</span> por{' '}
-                  <span className="text-emerald-800">R$ 59,90</span> — tipo&nbsp;
+                  <span className="text-emerald-800">R$ 197</span> — cada POP sai por menos de&nbsp;
                   <span className="text-emerald-800 underline decoration-emerald-400 decoration-2 underline-offset-2">
-                    R$ 0,55 por documento
+                    R$ 2,00
                   </span>
                   .
                 </p>
                 <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-sm text-slate-600 mt-0.5">
                   <Coffee className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
-                  <span>Cada POP sai mais barato que um café.</span>
+                  <span>Dá R$ 1,82 por documento.</span>
                 </div>
               </div>
             </div>

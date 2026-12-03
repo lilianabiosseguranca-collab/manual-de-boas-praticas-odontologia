@@ -39,7 +39,7 @@ export function Curriculum() {
         {/* Header da Seção */}
         <div className="text-center mb-12 space-y-5">
           <h2 className="font-extrabold tracking-tight text-slate-900 text-3xl sm:text-4xl md:text-[2.5rem] leading-tight">
-            Por dentro do Manual de Boas Práticas Sanitárias
+            <span>Preencha com ou sem o aplicativo, é você quem escolhe!</span>
           </h2>
 
           {/* Badges de conformidade e contadores de arquivos */}

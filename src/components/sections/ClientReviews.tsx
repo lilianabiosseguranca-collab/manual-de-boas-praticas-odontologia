@@ -6,7 +6,7 @@ import geizaReviewImg from '@/assets/captura-de-tela-2026-11-04-as-21.03.41-7240
 interface Review {
   src: string
   alt: string
-  // Frase de destaque exibida acima do print; a parte `accent` recebe grifo amarelo.
+  // Frase de destaque exibida acima do print; a parte `accent` recebe grifo verde-esmeralda.
   highlight: { before: string; accent: string; after: string }
 }
 
@@ -39,7 +39,7 @@ function ReviewImage({ review }: { review: Review }) {
       <p className="px-5 pt-5 pb-4 sm:px-6 sm:pt-6 font-serif text-lg sm:text-xl md:text-2xl font-bold text-slate-900 leading-snug">
         {review.highlight.before}
         {review.highlight.accent && (
-          <mark className="rounded bg-amber-200/70 px-1 box-decoration-clone text-slate-900">
+          <mark className="rounded bg-emerald-200/70 px-1 box-decoration-clone text-slate-900">
             {review.highlight.accent}
           </mark>
         )}

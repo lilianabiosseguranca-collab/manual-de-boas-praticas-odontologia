@@ -55,9 +55,19 @@ export function ClientReviews() {
           </p>
         </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 items-start">
-          {reviews.map((review, index) => (
-            <Reveal key={review.src} delay={index * 150} className="h-full">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-start">
+          {/* Coluna esquerda: os dois prints menores, um abaixo do outro */}
+          <div className="flex flex-col gap-6 md:gap-8">
+            {reviews.slice(0, 2).map((review, index) => (
+              <Reveal key={review.src} delay={index * 150}>
+                <ReviewImage review={review} />
+              </Reveal>
+            ))}
+          </div>
+
+          {/* Coluna direita: o print maior (Denis) */}
+          {reviews.slice(2).map((review) => (
+            <Reveal key={review.src} delay={300}>
               <ReviewImage review={review} />
             </Reveal>
           ))}

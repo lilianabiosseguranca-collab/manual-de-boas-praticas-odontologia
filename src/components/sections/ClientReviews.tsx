@@ -1,5 +1,6 @@
 import { Star } from 'lucide-react'
 import { Reveal } from '@/components/Reveal'
+import geizaReviewImg from '@/assets/captura-de-tela-2026-11-04-as-21.03.41-72403.png'
 
 interface Review {
   src: string
@@ -13,8 +14,8 @@ const reviews: Review[] = [
     alt: 'Print original do depoimento de @erysonthiago: "ja comprei o Manual. Vale a pena demais."',
   },
   {
-    src: 'https://dagtlwojkqyivnjgveda.supabase.co/storage/v1/object/public/message-attachments/75d80f4e-1ecd-46a4-be18-c1106166646a/captura-de-tela-2026-12-07-as-20.09.48-927c1.png',
-    alt: 'Print original do depoimento de @geizasobral2849: "O Manual é ótimo e fácil."',
+    src: geizaReviewImg,
+    alt: 'Print original do depoimento de @geizasobral2849: "Esse curso do Manual é maravilhoso. Conseguindo fazer a papelada."',
   },
   {
     src: 'https://dagtlwojkqyivnjgveda.supabase.co/storage/v1/object/public/message-attachments/75d80f4e-1ecd-46a4-be18-c1106166646a/depoimento-manual-whatsapp-grifado-24b42.png',
@@ -65,12 +66,14 @@ export function ClientReviews() {
             ))}
           </div>
 
-          {/* Coluna direita: o print maior (Denis) */}
-          {reviews.slice(2).map((review) => (
-            <Reveal key={review.src} delay={300}>
-              <ReviewImage review={review} />
-            </Reveal>
-          ))}
+          {/* Coluna direita (desktop): o print maior (Denis). No mobile ele vem primeiro na pilha. */}
+          <div className="flex flex-col gap-6 md:gap-8 order-first md:order-last">
+            {reviews.slice(2).map((review) => (
+              <Reveal key={review.src} delay={300}>
+                <ReviewImage review={review} />
+              </Reveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>

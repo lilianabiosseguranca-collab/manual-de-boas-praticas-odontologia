@@ -1,5 +1,6 @@
 import { Star } from 'lucide-react'
 import { Reveal } from '@/components/Reveal'
+import { FeaturedReview } from '@/components/sections/FeaturedReview'
 import geizaReviewImg from '@/assets/captura-de-tela-2026-11-04-as-21.03.41-72403.png'
 
 interface Review {
@@ -69,6 +70,8 @@ export function ClientReviews() {
             O que dizem os profissionais que já preencheram os documentos com o Manual.
           </p>
         </Reveal>
+
+        <FeaturedReview />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-start">
           {/* Coluna dos dois prints menores (Eryson e Geiza), um abaixo do outro */}

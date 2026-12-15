@@ -33,7 +33,7 @@ function renderSegments(segments: Segment[]) {
     segment.hl ? (
       <mark
         key={index}
-        className="rounded bg-emerald-200/70 px-1 font-bold text-slate-900 box-decoration-clone"
+        className="rounded bg-amber-200/70 px-1 font-bold text-slate-900 box-decoration-clone"
       >
         {segment.text}
       </mark>

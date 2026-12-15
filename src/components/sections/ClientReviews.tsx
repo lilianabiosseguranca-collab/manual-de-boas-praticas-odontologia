@@ -6,7 +6,7 @@ import geizaReviewImg from '@/assets/captura-de-tela-2026-11-04-as-21.03.41-7240
 interface Review {
   src: string
   alt: string
-  // Frase de destaque exibida acima do print; a parte `accent` fica em esmeralda.
+  // Frase de destaque exibida acima do print; a parte `accent` recebe grifo amarelo.
   highlight: { before: string; accent: string; after: string }
 }
 
@@ -15,12 +15,12 @@ const reviews: Review[] = [
   {
     src: 'https://dagtlwojkqyivnjgveda.supabase.co/storage/v1/object/public/message-attachments/75d80f4e-1ecd-46a4-be18-c1106166646a/captura-de-tela-2026-11-09-as-20.13.47-fa3ad.png',
     alt: 'Print original do depoimento de @erysonthiago: "ja comprei o Manual. Vale a pena demais."',
-    highlight: { before: 'Excelente custo-benefício', accent: '', after: '' },
+    highlight: { before: '', accent: 'Excelente custo-benefício', after: '' },
   },
   {
     src: geizaReviewImg,
     alt: 'Print original do depoimento de @geizasobral2849: "Esse curso do Manual é maravilhoso. Conseguindo fazer a papelada."',
-    highlight: { before: 'Facilidade na implementação', accent: '', after: '' },
+    highlight: { before: '', accent: 'Facilidade na implementação', after: '' },
   },
   {
     src: 'https://dagtlwojkqyivnjgveda.supabase.co/storage/v1/object/public/message-attachments/75d80f4e-1ecd-46a4-be18-c1106166646a/depoimento-manual-whatsapp-grifado-24b42.png',
@@ -35,19 +35,26 @@ const reviews: Review[] = [
 
 function ReviewImage({ review }: { review: Review }) {
   return (
-    <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-[0_10px_30px_-12px_rgba(0,0,0,0.08)]">
-      <p className="px-5 pt-5 pb-4 sm:px-6 sm:pt-6 text-lg sm:text-xl md:text-2xl font-bold text-slate-900 leading-snug">
+    <div className="flex flex-1 flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-[0_10px_30px_-12px_rgba(0,0,0,0.08)]">
+      <p className="px-5 pt-5 pb-4 sm:px-6 sm:pt-6 font-serif text-lg sm:text-xl md:text-2xl font-bold text-slate-900 leading-snug">
         {review.highlight.before}
-        <span className="text-emerald-600">{review.highlight.accent}</span>
+        {review.highlight.accent && (
+          <mark className="rounded bg-amber-200/70 px-1 box-decoration-clone text-slate-900">
+            {review.highlight.accent}
+          </mark>
+        )}
         {review.highlight.after}
       </p>
-      <img
-        src={review.src}
-        alt={review.alt}
-        loading="lazy"
-        decoding="async"
-        className="block w-full h-auto object-contain"
-      />
+      {/* Área do print ocupa o espaço restante do card, sem cortar a imagem. */}
+      <div className="flex flex-1 items-center bg-slate-50">
+        <img
+          src={review.src}
+          alt={review.alt}
+          loading="lazy"
+          decoding="async"
+          className="block w-full h-auto object-contain"
+        />
+      </div>
     </div>
   )
 }
@@ -73,11 +80,11 @@ export function ClientReviews() {
 
         <FeaturedReview />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-stretch">
           {/* Coluna dos dois prints menores (Eryson e Geiza), um abaixo do outro */}
           <div className="flex flex-col gap-6 md:gap-8">
             {reviews.slice(0, 2).map((review, index) => (
-              <Reveal key={review.src} delay={index * 150}>
+              <Reveal key={review.src} delay={index * 150} className="flex flex-1 flex-col">
                 <ReviewImage review={review} />
               </Reveal>
             ))}
@@ -86,7 +93,7 @@ export function ClientReviews() {
           {/* Coluna do Denis (print maior): primeira no mobile e no desktop (esquerda). */}
           <div className="flex flex-col gap-6 md:gap-8 order-first">
             {reviews.slice(2).map((review) => (
-              <Reveal key={review.src} delay={300}>
+              <Reveal key={review.src} delay={300} className="flex flex-1 flex-col">
                 <ReviewImage review={review} />
               </Reveal>
             ))}

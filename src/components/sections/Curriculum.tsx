@@ -64,7 +64,7 @@ export function Curriculum() {
             <div className="flex flex-wrap items-center justify-center gap-3">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50/90 border border-blue-200/90 text-blue-900 text-sm font-bold shadow-xs">
                 <FileText className="w-4 h-4 text-blue-600 shrink-0" />
-                <span>82 Documentos em Word (.docx)</span>
+                <span>95 Documentos em Word (.docx)</span>
               </div>
 
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50/90 border border-emerald-200/90 text-emerald-900 text-sm font-bold shadow-xs">

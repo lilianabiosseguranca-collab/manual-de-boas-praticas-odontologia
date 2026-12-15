@@ -1177,6 +1177,76 @@ export const PHYSICAL_CHAPTERS: PhysicalFolderData[] = [
         fileName: 'Roteiro_Objetivo_de_Inspecao_ROI_Anvisa.pdf',
         format: 'print',
       },
+      {
+        name: 'Anexo: Inventário dos equipamentos de raios X e cronograma de vencimentos',
+        fileName: 'Anexo_Inventario_dos_equipamentos_de_raios_X_e_cronograma_de_vencimentos.docx',
+        format: 'word',
+      },
+      {
+        name: 'Anexo: Checklist para contratação de empresa especializada',
+        fileName: 'Anexo_Checklist_para_contratacao_de_empresa_especializada.docx',
+        format: 'word',
+      },
+      {
+        name: 'Anexo: Checklist de conferência do relatório de testes (aceitação, bienal ou pós-reparo)',
+        fileName:
+          'Anexo_Checklist_de_conferencia_do_relatorio_de_testes_aceitacao_bienal_ou_pos_reparo.docx',
+        format: 'word',
+      },
+      {
+        name: 'Anexo: Checklist de conferência do laudo de levantamento radiométrico e de radiação de fuga',
+        fileName:
+          'Anexo_Checklist_de_conferencia_do_laudo_de_levantamento_radiometrico_e_de_radiacao_de_fuga.docx',
+        format: 'word',
+      },
+      {
+        name: 'Anexo: Registro e conferência de ordens de serviço de manutenção (preventiva e corretiva)',
+        fileName:
+          'Anexo_Registro_e_conferencia_de_ordens_de_servico_de_manutencao_preventiva_e_corretiva.docx',
+        format: 'word',
+      },
+      {
+        name: 'Anexo: Controle dos certificados de calibração dos instrumentos da empresa contratada',
+        fileName:
+          'Anexo_Controle_dos_certificados_de_calibracao_dos_instrumentos_da_empresa_contratada.docx',
+        format: 'word',
+      },
+      {
+        name: 'Anexo: Ficha de inspeção visual mensal do equipamento de raios X',
+        fileName: 'Anexo_Ficha_de_inspecao_visual_mensal_do_equipamento_de_raios_X.docx',
+        format: 'word',
+      },
+      {
+        name: 'Anexo: Registro de não conformidade e ação corretiva (raios X)',
+        fileName: 'Anexo_Registro_de_nao_conformidade_e_acao_corretiva_raios_X.docx',
+        format: 'word',
+      },
+      {
+        name: 'Anexo: Lista de verificação integrada de radiologia e proteção radiológica',
+        fileName: 'Anexo_Lista_de_verificacao_integrada_de_radiologia_e_protecao_radiologica.docx',
+        format: 'word',
+      },
+      {
+        name: 'Anexo: Registro e análise das repetições radiográficas',
+        fileName: 'Anexo_Registro_e_analise_das_repeticoes_radiograficas.docx',
+        format: 'word',
+      },
+      {
+        name: 'Anexo: Tabela de exposição por equipamento de raios X intraoral',
+        fileName: 'Anexo_Tabela_de_exposicao_por_equipamento_de_raios_X_intraoral.docx',
+        format: 'word',
+      },
+      {
+        name: 'POP: Gestão dos testes de controle de qualidade e manutenção dos equipamentos de raios X intraoral',
+        fileName:
+          'POP_Gestao_dos_testes_de_controle_de_qualidade_e_manutencao_dos_equipamentos_de_raios_X_intraoral.docx',
+        format: 'word',
+      },
+      {
+        name: 'POP: Radiologia odontológica intraoral (procedimento clínico)',
+        fileName: 'POP_Radiologia_odontologica_intraoral_procedimento_clinico.docx',
+        format: 'word',
+      },
     ],
     summaryBullets: [
       'POP: Desinfecção de moldes para envio ao laboratório de prótese',
@@ -1186,8 +1256,11 @@ export const PHYSICAL_CHAPTERS: PhysicalFolderData[] = [
       'Anexo: Tabela de compatibilidade de desinfetantes por material de moldagem',
       'Anexo: Modelo de etiqueta de identificação do molde',
       'Roteiro Objetivo de Inspeção (ROI) (Anvisa)',
+      'Documentos de radiologia: inventário de raios X, checklists de testes e laudos, inspeção visual mensal, não conformidades, proteção radiológica, repetições radiográficas e tabela de exposição intraoral',
+      'POP: Gestão dos testes de controle de qualidade e manutenção dos equipamentos de raios X intraoral',
+      'POP: Radiologia odontológica intraoral (procedimento clínico)',
     ],
-    wordFileName: '7 arquivos inclusos nesta pasta',
+    wordFileName: '20 arquivos inclusos nesta pasta',
     pagesCount: '16 páginas',
     yearTag: 'VOL. 17',
   },

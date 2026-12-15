@@ -27,7 +27,7 @@ export const Hero = () => {
           </h1>
 
           <p className="text-lg sm:text-xl md:text-2xl text-slate-700 font-medium leading-relaxed max-w-3xl mx-auto">
-            Guia completo: 108 arquivos pré-prontos seguindo os capítulos da RDC 1002/2025 - com app
+            Guia completo: 121 arquivos pré-prontos seguindo os capítulos da RDC 1002/2025 - com app
             para te ajudar a preencher
           </p>
 

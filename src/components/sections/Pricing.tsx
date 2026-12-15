@@ -98,7 +98,7 @@ export const Pricing = () => {
               </div>
               <div>
                 <p className="text-base sm:text-lg font-bold text-slate-900">
-                  <span className="text-emerald-800">108 documentos</span> por{' '}
+                  <span className="text-emerald-800">121 documentos</span> por{' '}
                   <span className="text-emerald-800">R$ 197</span> — cada POP sai por menos de&nbsp;
                   <span className="text-emerald-800 underline decoration-emerald-400 decoration-2 underline-offset-2">
                     R$ 2,00
@@ -107,7 +107,7 @@ export const Pricing = () => {
                 </p>
                 <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-sm text-slate-600 mt-0.5">
                   <Coffee className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
-                  <span>Dá R$ 1,82 por documento.</span>
+                  <span>Dá R$ 1,63 por documento.</span>
                 </div>
               </div>
             </div>

@@ -45,6 +45,7 @@ export const Pricing = () => {
                   'Aplicativo para te ajudar a preencher',
                   'Bônus incluso',
                   '1 ano de acesso',
+                  'Suporte via aula ao vivo (1x por mês)',
                 ].map((item, i) => (
                   <li key={i} className="flex items-center gap-3">
                     <div className="bg-[#38a169]/10 p-1.5 rounded-full shadow-[0_0_10px_rgba(56,161,105,0.2)]">

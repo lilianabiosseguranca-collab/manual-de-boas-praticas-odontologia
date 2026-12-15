@@ -57,7 +57,7 @@ export function ClientReviews() {
         </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-start">
-          {/* Coluna esquerda: os dois prints menores, um abaixo do outro */}
+          {/* Coluna dos dois prints menores (Eryson e Geiza), um abaixo do outro */}
           <div className="flex flex-col gap-6 md:gap-8">
             {reviews.slice(0, 2).map((review, index) => (
               <Reveal key={review.src} delay={index * 150}>
@@ -66,8 +66,8 @@ export function ClientReviews() {
             ))}
           </div>
 
-          {/* Coluna direita (desktop): o print maior (Denis). No mobile ele vem primeiro na pilha. */}
-          <div className="flex flex-col gap-6 md:gap-8 order-first md:order-last">
+          {/* Coluna do Denis (print maior): primeira no mobile e no desktop (esquerda). */}
+          <div className="flex flex-col gap-6 md:gap-8 order-first">
             {reviews.slice(2).map((review) => (
               <Reveal key={review.src} delay={300}>
                 <ReviewImage review={review} />
